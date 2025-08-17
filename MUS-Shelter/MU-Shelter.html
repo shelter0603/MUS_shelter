@@ -1,0 +1,1166 @@
+﻿<!DOCTYPE html>  
+<html>  
+<head>  
+    <meta charset="gb2312">  
+    <title>MUS-Shelter</title>  
+	<style>
+        .monster1{
+            position:absolute;
+            top: 600px;
+            left: 1200px;
+            opacity: 0;
+        }
+        .monster2{
+            position:absolute;
+            top: 350px;
+            left: 1200px;
+            opacity: 0;
+        }
+        .monster3{
+            position:absolute;
+            top: 100px;
+            left: 1200px;
+            opacity: 0;
+        }
+        #run{
+            position:absolute;
+            left: 200px;
+            top: 300px;
+        }
+        #button{
+            position:absolute;
+            left: 45%;
+            top: 20%;
+            opacity: 30%;
+            
+        }
+        #but{
+            width: 160px;
+            height: 90px;
+            font-size: 200%;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            border-radius:10px;
+        }
+        *{  
+            margin: 0px;  
+            padding: 0px;  
+        }  
+        video{  
+            position: fixed;  
+            right: 0px;  
+            bottom: 0px;  
+            min-width: 100%;  
+            min-height: 100%;  
+            height: auto;  
+            width: auto;
+            z-index:-11;
+
+        }  
+        source{  
+            min-width: 100%;  
+            min-height: 100%;  
+            height: auto;  
+            width: auto;  
+        }
+        #fk2{
+            position:absolute;
+            left: 250px;
+            top: 300px;
+            opacity: 0;
+           
+        }
+        #fk1{
+            position:absolute;
+            left: 250px;
+            top: 70px;
+            opacity: 0;
+        }
+        #fk3{
+            position:absolute;
+            left: 250px;
+            top: 500px;
+            opacity: 0;
+        }
+	</style>
+	<script>
+        var my={
+            Blood:100,
+            fraction:0,
+            attack:0,
+            attacking:0,
+            position:2,
+        }
+        var boss={
+            Blood:2000,
+        }
+        var move11,move12,move13;
+        var move21,move22,move23;
+        var move31,move32,move33;
+        function playVideo() {
+            var video = document.getElementById("shelter");
+            video.play();
+            document.getElementById('but').style.display='none';
+            video.currentTime=48;
+            document.getElementById('sm').innerHTML='Blood:'+my.Blood;
+            //var a=document.querySelector('.monster1');
+            //alert( a.getBoundingClientRect().left);
+            
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },1200);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },2400);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },3700);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },4600);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },5900);
+            setTimeout(function mov3(){
+                move32=setInterval(movemonster32,10);
+            },6800);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },8550);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },9050);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },9550);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },10050);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },10900);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },11800);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },12900);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },14000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },15700);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },16700);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },17900);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },18500);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },19000);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },19500);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },20100);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },21200);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },22900);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },23900);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },25300);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },26100);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },27800);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },28300);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },28800);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },29300);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },30100);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },31100);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },32400);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },33400);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },34900);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },35900);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },37300);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },37800);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },38300);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },38800);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },44400);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },44900);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },45400);
+            setTimeout(function mov3(){
+                move32=setInterval(movemonster32,10);
+            },45900);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },46600);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },47200);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },47700);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },48300);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },49100);
+            setTimeout(function mov3(){
+                move32=setInterval(movemonster32,10);
+            },49600);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },50000);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },50500);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },51100);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },51700);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },52200);
+            setTimeout(function mov3(){
+                move32=setInterval(movemonster32,10);
+            },52700);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },53400);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },54000);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },54550);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },55100);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },55600);
+            setTimeout(function mov3(){
+                move32=setInterval(movemonster32,10);
+            },56200);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },56800);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },57350);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },57900);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },58450);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },59900);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },61100);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },62550);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },63700);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },64900);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },66050);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },67300);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },68500);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },69650);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },71000);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },72100);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },73250);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },74600);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },75600);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },78000);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },79200);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },80300);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },81450);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },82900);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },83950);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },85250);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },85900);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },86400);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },86900);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },87600);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },88900);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },90050);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },91200);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },92550);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },93600);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },94850);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },95400);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },95950);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },96550);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },97150);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },98450);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },99600);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },100700);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },101900);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },103050);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },104500);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },105050);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },105600);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },106050);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },106800);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },108000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },109250);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },110250);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },111650);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },112700);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },114150);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },114700);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },115250);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },115800);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },117600);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },118700);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },120000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },121200);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },123650);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },126000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },127050);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },128500);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },129550);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },130900);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },133200);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },135450);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },136700);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },138000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },139200);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },140400);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },141550);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },142800);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },144000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },145200);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },146700);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },147740);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },148750);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },149800);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },151100);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },152500);
+            setTimeout(function mov2(){       //swd
+                move22=setInterval(movemonster22,10);
+            },154700);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },155800);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },157200);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },158250);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },159550);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },160500);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },162050);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },162400);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },163050);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },163500);
+            setTimeout(function mov2(){   //swd
+                move22=setInterval(movemonster22,10);
+            },164000);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },165300);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },166500);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },167950);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },169150);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },170100);
+            setTimeout(function mov2(){   //swd
+                move21=setInterval(movemonster21,10);
+            },174050);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },175150);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },176250);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },177550);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },178950);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },180000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },181250);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },181800);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },182350);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },182900);
+            setTimeout(function mov2(){     //swd
+                move22=setInterval(movemonster22,10);
+            },183950);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },184850);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },186000);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },187150);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },188450);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },189500);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },191000);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },191550);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },192100);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },192650);
+            setTimeout(function mov2(){     //swd
+                move22=setInterval(movemonster22,10);
+            },193150);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },194450);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },195550);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },196700);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },197950);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },199050);
+            setTimeout(function mov2(){//dou
+                move21=setInterval(movemonster21,10);
+            },200550);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },201100);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },201650);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },202250);
+            setTimeout(function mov2(){     //swd
+                move22=setInterval(movemonster22,10);
+            },202850);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },204000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },205100);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },206250);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },207600);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },208750);
+            setTimeout(function mov2(){//dou
+                move21=setInterval(movemonster21,10);
+            },210000);
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },210550);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },211100);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },211650);
+            //gudian
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },212200);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },212850);
+            setTimeout(function mov3(){
+                move32=setInterval(movemonster32,10);
+            },213500);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },214150);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },214800);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },215450);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },216100);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },216750);
+            setTimeout(function mov3(){
+                move32=setInterval(movemonster32,10);
+            },217400);
+            setTimeout(function mov1(){
+                move13=setInterval(movemonster13,10);
+            },218050);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },218700);
+            setTimeout(function mov1(){
+                move11=setInterval(movemonster11,10);
+            },219350);
+            setTimeout(function mov3(){
+                move31=setInterval(movemonster31,10);
+            },220000);
+            setTimeout(function mov1(){
+                move12=setInterval(movemonster12,10);
+            },220650);
+            setTimeout(function mov3(){
+                move33=setInterval(movemonster33,10);
+            },221300);
+            //3d
+            setTimeout(function mov2(){
+                move22=setInterval(movemonster22,10);
+            },221800);
+            setTimeout(function mov2(){
+                move23=setInterval(movemonster23,10);
+            },223000);
+            setTimeout(function mov2(){
+                move21=setInterval(movemonster21,10);
+            },224200);
+                                     ///ene
+            setTimeout(function w(){
+                my.fraction=my.fraction+my.attack*5;
+                document.getElementById('zj').innerHTML='     WIN<br>'+'得分：'+my.fraction;
+            },234500);
+
+        }
+
+        function movemonster11() {
+            const div = document.querySelectorAll('.monster1');
+            div[0].style.opacity=1;
+            div[0].style.left=div[0].getBoundingClientRect().left-10+'px';
+            if(div[0].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==1){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move11);
+                    div[0].style.opacity=0;
+                    div[0].style.left=1200+'px';
+                    document.getElementById('fk3').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk3').style.opacity=0;
+                    }, 200);
+                    
+                }
+                if(div[0].getBoundingClientRect().left<200){
+                    div[0].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    document.getElementById('lj').innerHTML='';
+                    clearInterval(move11);
+                    div[0].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster12() {
+            const div = document.querySelectorAll('.monster1');
+            div[1].style.opacity=1;
+            div[1].style.left=div[1].getBoundingClientRect().left-10+'px';
+            if(div[1].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==1){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move12);
+                    div[1].style.opacity=0;
+                    div[1].style.left=1200+'px';
+                    document.getElementById('fk3').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk3').style.opacity=0;
+                    }, 200);
+                    
+                }
+                if(div[1].getBoundingClientRect().left<200){
+                    div[1].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    document.getElementById('lj').innerHTML='';
+                    clearInterval(move12);
+                    div[1].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster13() {
+            const div = document.querySelectorAll('.monster1');
+            div[2].style.opacity=1;
+            div[2].style.left=div[2].getBoundingClientRect().left-10+'px';
+            if(div[2].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==1){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move13);
+                    div[2].style.opacity=0;
+                    div[2].style.left=1200+'px';
+                    document.getElementById('fk3').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk3').style.opacity=0;
+                    }, 200);
+                    
+                }
+                if(div[2].getBoundingClientRect().left<200){
+                    div[2].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    document.getElementById('lj').innerHTML='';
+                    clearInterval(move13);
+                    div[2].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster21() {
+            const div = document.querySelectorAll('.monster2');
+            div[0].style.opacity=1;
+            div[0].style.left=div[0].getBoundingClientRect().left-10+'px';
+            if(div[0].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==2){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move21);
+                    div[0].style.left=1200+'px';
+                    //alert(my.fraction);
+                    div[0].style.opacity=0;
+                    document.getElementById('fk2').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk2').style.opacity=0;
+                    }, 200);
+                }
+                if(div[0].getBoundingClientRect().left<150){
+                    div[0].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    clearInterval(move21);
+                    my.Blood=my.Blood-20;
+                    document.getElementById('lj').innerHTML='';
+                    document.getElementById('sm').innerHTML='Blood:'+my.Blood;
+                    if(my.Blood==0){
+                        alert('You Die');
+                        location.reload(false);
+                    }
+                    div[0].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster22() {
+            const div = document.querySelectorAll('.monster2');
+            div[1].style.opacity=1;
+            div[1].style.left=div[1].getBoundingClientRect().left-10+'px';
+            if(div[1].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==2){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move22);
+                    div[1].style.left=1200+'px';
+                    //alert(my.fraction);
+                    div[1].style.opacity=0;
+                    document.getElementById('fk2').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk2').style.opacity=0;
+                    }, 200);
+                }
+                if(div[1].getBoundingClientRect().left<150){
+                    div[1].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    clearInterval(move22);
+                    my.Blood=my.Blood-20;
+                    document.getElementById('lj').innerHTML='';
+                    document.getElementById('sm').innerHTML='Blood:'+my.Blood;
+                    if(my.Blood==0){
+                        alert('You Die');
+                        location.reload(false);
+                    }
+                    div[1].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster23() {
+            const div = document.querySelectorAll('.monster2');
+            div[2].style.opacity=1;
+            div[2].style.left=div[2].getBoundingClientRect().left-10+'px';
+            if(div[2].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==2){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move23);
+                    div[2].style.left=1200+'px';
+                    //alert(my.fraction);
+                    div[2].style.opacity=0;
+                    document.getElementById('fk2').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk2').style.opacity=0;
+                    }, 200);
+                }
+                if(div[2].getBoundingClientRect().left<150){
+                    div[2].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    clearInterval(move23);
+                    my.Blood=my.Blood-20;
+                    document.getElementById('lj').innerHTML='';
+                    document.getElementById('sm').innerHTML='Blood:'+my.Blood;
+                    if(my.Blood==0){
+                        alert('You Die');
+                        location.reload(false);
+                    }
+                    div[2].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster31() {
+            const div = document.querySelectorAll('.monster3');
+            div[0].style.opacity=1;
+            div[0].style.left=div[0].getBoundingClientRect().left-10+'px';
+            if(div[0].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==3){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move31);
+                    div[0].style.opacity=0;
+                    div[0].style.left=1200+'px';
+                    document.getElementById('fk1').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk1').style.opacity=0;
+                    }, 200);
+                }
+                if(div[0].getBoundingClientRect().left<200){
+                    div[0].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    document.getElementById('lj').innerHTML='';
+                    clearInterval(move31);
+                    div[0].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster32() {
+            const div = document.querySelectorAll('.monster3');
+            div[1].style.opacity=1;
+            div[1].style.left=div[1].getBoundingClientRect().left-10+'px';
+            if(div[1].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==3){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move32);
+                    div[1].style.opacity=0;
+                    div[1].style.left=1200+'px';
+                    document.getElementById('fk1').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk1').style.opacity=0;
+                    }, 200);
+                }
+                if(div[1].getBoundingClientRect().left<200){
+                    div[1].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    document.getElementById('lj').innerHTML='';
+                    clearInterval(move32);
+                    div[1].style.opacity=0;
+                }
+            }
+            
+        }
+        function movemonster33() {
+            const div = document.querySelectorAll('.monster3');
+            div[2].style.opacity=1;
+            div[2].style.left=div[2].getBoundingClientRect().left-10+'px';
+            if(div[2].getBoundingClientRect().left<350.0){
+                if(my.attacking==1&&my.position==3){
+                    my.attack=my.attack+1;
+                    if(my.attack>=5){
+                        document.getElementById('lj').innerHTML='连击：'+my.attack;
+                    }
+                    my.fraction=my.fraction+10;
+                    my.attacking=0;
+                    clearInterval(move33);
+                    div[2].style.opacity=0;
+                    div[2].style.left=1200+'px';
+                    document.getElementById('fk1').style.opacity=0.5;
+                    document.getElementById('fs').innerHTML='fraction:'+my.fraction;
+                    setTimeout(function() {
+                        document.getElementById('fk1').style.opacity=0;
+                    }, 200);
+                }
+                if(div[2].getBoundingClientRect().left<200){
+                    div[2].style.left=1200+'px';
+                    my.fraction=my.fraction+my.attack*2;
+                    my.attack=0;
+                    document.getElementById('lj').innerHTML='';
+                    clearInterval(move33);
+                    div[2].style.opacity=0;
+                }
+            }
+            
+        }
+        document.onkeydown=function(ev)
+        {
+            if(ev.keyCode==38){
+                var d=document.getElementById('run');
+                d.style.top=50 + "px";
+                document.getElementById('hcr').src="gj.gif";
+                my.attacking=1;
+                my.position=3;
+                setTimeout(function() {
+                    var d=document.getElementById('run');
+                    d.style.top=300+ "px";
+                    document.getElementById('hcr').src="run.gif";
+                    my.attacking=0;
+                    my.position=2;
+                }, 300);
+            }
+            if(ev.keyCode==32){
+                var d=document.getElementById('run');
+                d.style.top=300+ "px";
+                document.getElementById('hcr').src="gj.gif";
+                my.attacking=1;
+                my.position=2;
+                setTimeout(function() {
+                    var d=document.getElementById('run');
+                    d.style.top=300+ "px";
+                    document.getElementById('hcr').src="run.gif";
+                    my.attacking=0;
+                    my.position=2;
+                }, 300);
+            }
+            if(ev.keyCode==40){
+                var d=document.getElementById('run');
+                d.style.top=550 + "px";
+                document.getElementById('hcr').src="gj.gif";
+                my.attacking=1;
+                my.position=1;
+                setTimeout(function() {
+                    var d=document.getElementById('run');
+                    d.style.top=300+ "px";
+                    document.getElementById('hcr').src="run.gif";
+                    my.attacking=0;
+                    my.position=2;
+                }, 300);
+            }
+        }
+         
+	</script>
+	
+</head>  
+<body>
+    <div id="button">
+    <button onclick="playVideo()" id="but">Play</button>
+    </div>
+    <div class="monster1"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div><div class="monster1"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div><div class="monster1"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div>
+    <div class="monster2"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div><div class="monster2"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div><div class="monster2"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div>
+    <div class="monster3"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div><div class="monster3"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div><div class="monster3"><image src="gw.gif"style="width: 200px;height: 100px;"></image></div>
+   <div id="run"><image src="run.gif" id="hcr"></image></div>
+   <div id="fk1"><image src="完美.jpeg" style=" width: 100px;height: 70px;"></image></div>
+   <div id="fk2"><image src="完美.jpeg" style=" width: 100px;height: 70px;"></image></div>
+   <div id="fk3"><image src="完美.jpeg" style=" width: 100px;height: 70px;"></image></div>
+   
+   <div style="position: absolute; top: 30px;left: 1400px;"><h1 style="font-family: 'Courier New', Courier, monospace;font-size: 200%;
+   color: cornflowerblue;" id="fs"></h1> </div>
+   <div style="position: absolute; bottom: 30px;left: 100px;"><h1 style="font-family: 'Courier New', Courier, monospace;font-size: 200%;
+   color: cornflowerblue;" id="sm"></h1> </div>
+   <div style="position: absolute; top: 50px;left: 750px;"><h1 style="font-family: 'Courier New', Courier, monospace;font-size: 300%;
+   color: cornflowerblue;" id="lj"></h1> </div>
+   <div style="position: absolute; top: 100px;left: 700px;"><h1 style="font-family: 'Courier New', Courier, monospace;font-size: 300%;
+   color: cornflowerblue;" id="zj"></h1> </div>
+    <video loop preload="auto" id="shelter">
+    <source src="shelter.mp4" type="video/mp4"/>
+    Your browser does not support the video tag.
+    </video>
+    
+      
+</body>  
+</html>
